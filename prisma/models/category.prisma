@@ -1,0 +1,6 @@
+model Category {
+  categoryId   String    @id @default(uuid()) @db.Uuid
+  categoryName String
+  discription  String
+  products     Product[]
+}

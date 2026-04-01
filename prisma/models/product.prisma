@@ -1,0 +1,17 @@
+model Product {
+  productId    String   @id @default(uuid()) @db.Uuid
+  categoryId   String   @db.Uuid
+  productName  String
+  ProductImage String
+  discription  String
+  price        Float
+  rating       Float
+  color        String
+  avilabel     Boolean  @default(false)
+  megermints   String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  deletedAt    DateTime
+
+  category Category @relation(fields: [categoryId], references: [categoryId])
+}
